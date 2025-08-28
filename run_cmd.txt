@@ -1,0 +1,19 @@
+git clone https://github.com/isaac-sim/IsaacSim-ros_workspaces.git
+
+# For rosdep install command
+sudo apt install python3-rosdep python3-rosinstall python3-rosinstall-generator python3-wstool build-essential
+# For colcon build command
+sudo apt install python3-colcon-common-extensions
+
+source /opt/ros/humble/setup.bash
+
+cd IsaacSim-ros_workspaces/humble_ws
+sudo rosdep init
+rosdep update
+rosdep install -i --from-path src --rosdistro humble -y
+
+colcon build
+
+source /opt/ros/humble/setup.bash
+cd humble_ws
+source install/local_setup.bash
